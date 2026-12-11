@@ -9,11 +9,11 @@ from ultralytics import YOLO
 st.set_page_config(page_title="CanopyEye", layout="wide")
 st.title("🌳 CanopyEye - Urban Tree Mapping ")
 st.write("HSV + YOLO tree-crown detection on aerial imagery  [Prototype]")
-# Load YOLO model - pehle train karke best.pt bana lo
+
 @st.cache_resource
 def load_model():
     try:
-        model = YOLO("best.pt")  # tumhari trained file
+        model = YOLO("yolov8n-seg.pt")
         return model
     except:
         return None
@@ -47,7 +47,7 @@ if uploaded:
             st.error("best.pt not found!  YOLO untrained - best.pt must be added with the app.")
         else:
             results = model.predict(img_np, conf=0.25)
-            # Result wali image
+            # Result image
             res_img = results[0].plot()
             st.image(res_img, caption="YOLO Detection", use_column_width=True)
 
